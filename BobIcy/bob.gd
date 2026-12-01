@@ -45,7 +45,14 @@ func _physics_process(delta: float) -> void:
 	_handle_combat()
 	_update_animations()
 	move_and_slide()
+	handle_pause()
 
+
+func handle_pause()-> void:
+	if Input.is_action_just_pressed("pause"):
+		var menu= preload("res://pause_menu.tscn").instantiate()
+		add_child(menu)
+	
 
 func _apply_gravity(delta: float) -> void:
 	if not is_on_floor():
