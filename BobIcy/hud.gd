@@ -17,10 +17,12 @@ func _process(_delta: float) -> void:
 	var health_label = find_child("HealthLabel", true, false)
 	if hp_comp and health_label and "current" in hp_comp:
 		health_label.text = "Health: " + str(hp_comp.current)
-
-	var coins_label = find_child("CoinsLabel", true, false)
-	if coins_label and "coins" in bob:
-		coins_label.text = "Coins: " + str(bob.coins)
+		
+	if "coins" in bob:
+		GameStats.coins = bob.coins
+		var coins_label = find_child("CoinsLabel", true, false)
+		if coins_label:
+			coins_label.text = "Coins: " + str(bob.coins)
 		
 	var height_label = find_child("HeightLabel", true, false)
 	if height_label:

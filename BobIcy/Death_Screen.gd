@@ -3,6 +3,7 @@ extends CanvasLayer
 @export var main_menu_path: String = "res://main_menu.tscn"
 @onready var final_height_label: Label = find_child("FinalHeightLabel", true, false)
 @onready var max_height_label: Label = find_child("MaxHeightLabel", true, false)
+@onready var coins_label: Label = find_child("CoinsLabel", true, false)
 
 func _ready() -> void:
 	# Allow buttons to work even if the scene tree is paused
@@ -13,6 +14,9 @@ func _ready() -> void:
 		final_height_label.text = "Height Reached: %.1f m" % GameStats.current_height
 	if max_height_label:
 		max_height_label.text = "Highest Point: %.1f m" % GameStats.max_height
+	if coins_label:
+		coins_label.text = "Coins Collected: %d" % GameStats.coins
+	
 
 func _on_retry_pressed() -> void:
 	GameStats.reset()

@@ -46,6 +46,10 @@ text = "Main Menu"
 layout_mode = 2
 text = "Max Height:"
 
+[node name="CoinsLabel" type="Label" parent="Control/VBoxContainer" unique_id=1611200895]
+layout_mode = 2
+text = "Coins Collected:"
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1470071692]
 z_index = -1
 anchors_preset = 15
