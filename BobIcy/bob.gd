@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export_group("Movement Dials")
 @export var speed: float = 300.0
-@export var jump_velocity: float = -1900.0
+@export var jump_velocity: float = -1000.0
 
 
 @export_group("Combat & Stats Dials")
