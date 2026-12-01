@@ -1,11 +1,17 @@
 extends CanvasLayer
 
+var start_y: float = NAN
+
+
 func _process(_delta: float) -> void:
 	var bob = get_tree().get_first_node_in_group("player")
 	if not bob:
 		bob = get_tree().root.find_child("Bob", true, false)
 	if not bob:
 		return
+		
+	if is_nan(start_y):
+		start_y = bob.global_position.y
 
 	var hp_comp = bob.get_node_or_null("HealthComponent")
 	var health_label = find_child("HealthLabel", true, false)
@@ -15,3 +21,10 @@ func _process(_delta: float) -> void:
 	var coins_label = find_child("CoinsLabel", true, false)
 	if coins_label and "coins" in bob:
 		coins_label.text = "Coins: " + str(bob.coins)
+		
+	var height_label = find_child("HeightLabel", true, false)
+	if height_label:
+		var height_meters = max(0.0, (start_y - bob.global_position.y) / 32.0)
+		GameStats.current_height = height_meters
+		GameStats.max_height = max(GameStats.max_height, height_meters)
+		height_label.text = "Height: %.1f m" % height_meters
