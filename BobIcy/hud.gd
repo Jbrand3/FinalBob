@@ -25,8 +25,10 @@ func _process(_delta: float) -> void:
 			coins_label.text = "Coins: " + str(bob.coins)
 		
 	var height_label = find_child("HeightLabel", true, false)
+	var max_height_label = find_child("MaxHeightLabel", true, false)
 	if height_label:
 		var height_meters = max(0.0, (start_y - bob.global_position.y) / 32.0)
 		GameStats.current_height = height_meters
 		GameStats.max_height = max(GameStats.max_height, height_meters)
 		height_label.text = "Height: %.1f m" % height_meters
+		max_height_label.text = "Height: %.1f m" % max(GameStats.max_height, height_meters)
