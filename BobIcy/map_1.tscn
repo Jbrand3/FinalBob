@@ -10,6 +10,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cs4na"]
 size = Vector2(1176, 120)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8tonq"]
+size = Vector2(197, 71)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r4mjs"]
+size = Vector2(190, 72)
+
 [node name="Map1" type="Node2D" unique_id=2035590332]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=614566498]
@@ -40,9 +46,19 @@ texture = ExtResource("3_1q0j8")
 
 [node name="StaticBody2D2" parent="." unique_id=1376987450 instance=ExtResource("4_n2bu5")]
 position = Vector2(208, 337)
+collision_layer = 32769
+collision_mask = 129
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=187058743]
+position = Vector2(88.5, 25.5)
+shape = SubResource("RectangleShape2D_8tonq")
 
 [node name="StaticBody2D3" parent="." unique_id=1900907515 instance=ExtResource("4_n2bu5")]
 position = Vector2(646, 238)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D3" unique_id=412832707]
+position = Vector2(85, 26)
+shape = SubResource("RectangleShape2D_r4mjs")
 
 [node name="Enemy" parent="." unique_id=1002592887 instance=ExtResource("5_fpksy")]
 position = Vector2(240, 232)
